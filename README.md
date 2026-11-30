@@ -6,6 +6,7 @@ Tous les TP portent sur le corpus français Sequoia.
 | TP | Sujet | Dossier |
 |---|---|---|
 | 1 | Étiquetage POS avec un réseau récurrent (GRU) | [tp1](tp1/) |
+| 2 | Analyse morphologique : caractères + apprentissage multi-tâches | [tp2](tp2/) |
 
 ## Prérequis
 

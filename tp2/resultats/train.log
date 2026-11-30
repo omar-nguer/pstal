@@ -1,0 +1,44 @@
+14 traits : ['Definite', 'Foreign', 'Gender', 'Mood', 'NumType', 'Number', 'Person', 'Polarity', 'Poss', 'PronType', 'Reflex', 'Tense', 'VerbForm', 'Voice']
+Caractères : 111
+Epoch 1 : train_loss = 5.7905 | dev_loss = 3.4724 | acc par trait = 0.9152 | acc mot entier = 0.3898
+Epoch 2 : train_loss = 3.0192 | dev_loss = 2.4150 | acc par trait = 0.9430 | acc mot entier = 0.5650
+Epoch 3 : train_loss = 2.2532 | dev_loss = 1.8776 | acc par trait = 0.9587 | acc mot entier = 0.6592
+Epoch 4 : train_loss = 1.8017 | dev_loss = 1.5366 | acc par trait = 0.9658 | acc mot entier = 0.7042
+Epoch 5 : train_loss = 1.5372 | dev_loss = 1.3595 | acc par trait = 0.9702 | acc mot entier = 0.7418
+Epoch 6 : train_loss = 1.3582 | dev_loss = 1.2012 | acc par trait = 0.9736 | acc mot entier = 0.7711
+Epoch 7 : train_loss = 1.2129 | dev_loss = 1.0704 | acc par trait = 0.9772 | acc mot entier = 0.8040
+Epoch 8 : train_loss = 1.0791 | dev_loss = 0.9676 | acc par trait = 0.9795 | acc mot entier = 0.8220
+Epoch 9 : train_loss = 0.9775 | dev_loss = 0.8810 | acc par trait = 0.9814 | acc mot entier = 0.8345
+Epoch 10 : train_loss = 0.8874 | dev_loss = 0.8163 | acc par trait = 0.9833 | acc mot entier = 0.8489
+Epoch 11 : train_loss = 0.8219 | dev_loss = 0.7685 | acc par trait = 0.9846 | acc mot entier = 0.8603
+Epoch 12 : train_loss = 0.7587 | dev_loss = 0.7335 | acc par trait = 0.9853 | acc mot entier = 0.8637
+Epoch 13 : train_loss = 0.7061 | dev_loss = 0.6738 | acc par trait = 0.9866 | acc mot entier = 0.8756
+Epoch 14 : train_loss = 0.6628 | dev_loss = 0.6565 | acc par trait = 0.9868 | acc mot entier = 0.8786
+Epoch 15 : train_loss = 0.6262 | dev_loss = 0.6331 | acc par trait = 0.9873 | acc mot entier = 0.8817
+Epoch 16 : train_loss = 0.5965 | dev_loss = 0.6049 | acc par trait = 0.9880 | acc mot entier = 0.8883
+Epoch 17 : train_loss = 0.5681 | dev_loss = 0.5702 | acc par trait = 0.9885 | acc mot entier = 0.8915
+Epoch 18 : train_loss = 0.5372 | dev_loss = 0.5602 | acc par trait = 0.9893 | acc mot entier = 0.8987
+Epoch 19 : train_loss = 0.5164 | dev_loss = 0.5556 | acc par trait = 0.9894 | acc mot entier = 0.9007
+Epoch 20 : train_loss = 0.4952 | dev_loss = 0.5401 | acc par trait = 0.9894 | acc mot entier = 0.9042
+Epoch 21 : train_loss = 0.4700 | dev_loss = 0.5238 | acc par trait = 0.9895 | acc mot entier = 0.9032
+Epoch 22 : train_loss = 0.4493 | dev_loss = 0.5176 | acc par trait = 0.9898 | acc mot entier = 0.9092
+Epoch 23 : train_loss = 0.4366 | dev_loss = 0.5083 | acc par trait = 0.9900 | acc mot entier = 0.9111
+Epoch 24 : train_loss = 0.4186 | dev_loss = 0.5107 | acc par trait = 0.9901 | acc mot entier = 0.9117
+Epoch 25 : train_loss = 0.4043 | dev_loss = 0.4915 | acc par trait = 0.9907 | acc mot entier = 0.9159
+Epoch 26 : train_loss = 0.3958 | dev_loss = 0.5138 | acc par trait = 0.9903 | acc mot entier = 0.9131
+Epoch 27 : train_loss = 0.3811 | dev_loss = 0.5045 | acc par trait = 0.9907 | acc mot entier = 0.9182
+Epoch 28 : train_loss = 0.3648 | dev_loss = 0.4969 | acc par trait = 0.9913 | acc mot entier = 0.9222
+Epoch 29 : train_loss = 0.3513 | dev_loss = 0.4907 | acc par trait = 0.9912 | acc mot entier = 0.9231
+Epoch 30 : train_loss = 0.3374 | dev_loss = 0.4881 | acc par trait = 0.9910 | acc mot entier = 0.9213
+Epoch 31 : train_loss = 0.3249 | dev_loss = 0.4918 | acc par trait = 0.9909 | acc mot entier = 0.9195
+Epoch 32 : train_loss = 0.3228 | dev_loss = 0.4734 | acc par trait = 0.9913 | acc mot entier = 0.9248
+Epoch 33 : train_loss = 0.3060 | dev_loss = 0.4783 | acc par trait = 0.9914 | acc mot entier = 0.9246
+Epoch 34 : train_loss = 0.2939 | dev_loss = 0.4652 | acc par trait = 0.9917 | acc mot entier = 0.9285
+Epoch 35 : train_loss = 0.2843 | dev_loss = 0.4620 | acc par trait = 0.9919 | acc mot entier = 0.9285
+Epoch 36 : train_loss = 0.2762 | dev_loss = 0.4922 | acc par trait = 0.9914 | acc mot entier = 0.9273
+Epoch 37 : train_loss = 0.2736 | dev_loss = 0.4839 | acc par trait = 0.9916 | acc mot entier = 0.9258
+Epoch 38 : train_loss = 0.2714 | dev_loss = 0.4899 | acc par trait = 0.9915 | acc mot entier = 0.9285
+Epoch 39 : train_loss = 0.2562 | dev_loss = 0.5026 | acc par trait = 0.9918 | acc mot entier = 0.9304
+Epoch 40 : train_loss = 0.2528 | dev_loss = 0.4833 | acc par trait = 0.9920 | acc mot entier = 0.9315
+Meilleur modèle : epoch 35 (dev_loss = 0.4620)
+Modèle sauvegardé dans resultats/morph.pt
