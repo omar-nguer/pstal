@@ -21,6 +21,7 @@ parser.add_argument("--max-len", type=int, default=40, help="longueur L des phra
 parser.add_argument("--d-embed", type=int, default=100, help="taille des embeddings")
 parser.add_argument("--d-hidden", type=int, default=100, help="taille de l'état caché du GRU")
 parser.add_argument("--seed", type=int, default=42, help="graine du hasard (reproductibilité)")  ##on fixe les argument pris au hazard au debut pour avoir les meme resultats entre deux entrainements
+parser.add_argument("--feat", default="Number", help="trait morphologique à prédire (ex : Number, Gender)")
 args = parser.parse_args()
 Util.init_seed(args.seed)
 
@@ -33,11 +34,12 @@ def pad_tensor(int_lists, max_len):
         tensor[i, :len(sent)] = torch.tensor(sent)  # le reste reste à PAD_ID
     return tensor
 
-def feats_to_str(feats):
-    """Transforme le dictionnaire des traits en une chaîne (le "supertag")."""
-    if not feats:
-        return "_"
-    return "|".join(f"{k}={v}" for k, v in feats.items())
+def feat_value(feats, name):
+    """Renvoie la valeur du trait `name` pour un mot, ou "<N/A>" s'il ne l'a pas.
+    Ex : feat_value({"Gender": "Fem", "Number": "Sing"}, "Number") -> "Sing"."""
+    if not feats or name not in feats:
+        return "<N/A>"
+    return feats[name]
 
 
 def encode_corpus(path, vocab=None):
@@ -46,13 +48,13 @@ def encode_corpus(path, vocab=None):
     Sinon (dev) : on réutilise ceux du train, les inconnus deviennent <UNK>."""
     train_mode = vocab is None
     if train_mode:
-        vocab = {"form": {"<PAD>": 0, "<UNK>": 1}, "feats": {"<PAD>": 0, "<UNK>": 1}}
+            vocab = {"form": {"<PAD>": 0, "<UNK>": 1}, "feats": {"<PAD>": 0, "<N/A>": 1}}
     words, tags = [], []
     with open(path, encoding="UTF-8") as f:
         for sent in CoNLLUReader(f).readConllu():
             w_ids, t_ids = [], []
             for tok in sent:
-                w, t = tok["form"], feats_to_str(tok["feats"])
+                w, t = tok["form"], feat_value(tok["feats"], args.feat)
                 if train_mode:
                     vocab["form"].setdefault(w, len(vocab["form"]))
                     vocab["feats"].setdefault(t, len(vocab["feats"]))
@@ -121,7 +123,7 @@ fit(model, train_loader, dev_loader, epochs=args.epochs)
 torch.save({
     "model": model.state_dict(),
     "vocab": vocab,
+    "feat": args.feat,
     "hyper": {"d_embed": args.d_embed, "d_hidden": args.d_hidden,
               "d_in": len(vocab["form"]), "d_out": len(vocab["feats"])},
 }, args.model)
-print("Modèle sauvegardé dans", args.model)
