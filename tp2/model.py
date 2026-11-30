@@ -55,3 +55,29 @@ class CharGRUTagger(nn.Module):
         idx = ends.unsqueeze(2).expand(-1, -1, rnn_out.shape[2])   # (B, max_w) -> (B, max_w, d_hidden)
         word_h = rnn_out.gather(1, idx)                # (B, max_w, d_hidden) : un vecteur par MOT (sa dernière lettre)
         return self.decision(self.dropout(word_h))     # (B, max_w, d_out)
+
+
+# ============================================================================
+# TP2 étape 4 : modèle MULTI-TÂCHES (une couche de décision par trait)
+# ============================================================================
+
+class CharMultiTagger(nn.Module):
+    """Embedding de caractères -> GRU -> gather, PARTAGÉS par tous les traits,
+    puis une couche Linear par trait morphologique (Number, Gender, Tense...)."""
+
+    def __init__(self, d_embed, d_hidden, d_in, d_outs):
+        """d_outs : dictionnaire {nom du trait : nombre de valeurs}, ex. {"Gender": 4, "Number": 4}."""
+        super().__init__()
+        self.embed = nn.Embedding(d_in, d_embed, padding_idx=PAD_ID)
+        self.gru = nn.GRU(d_embed, d_hidden, batch_first=True, bias=False, bidirectional=False)
+        self.dropout = nn.Dropout(0.1)
+        # ModuleDict : un dictionnaire de couches que PyTorch "voit" (ses paramètres sont entraînés)
+        self.decisions = nn.ModuleDict({name: nn.Linear(d_hidden, n) for name, n in d_outs.items()})
+
+    def forward(self, in_enc, ends):
+        emb = self.embed(in_enc)                                   # (B, max_c, d_embed)
+        rnn_out = self.gru(emb)[0]                                 # (B, max_c, d_hidden)
+        idx = ends.unsqueeze(2).expand(-1, -1, rnn_out.shape[2])
+        word_h = self.dropout(rnn_out.gather(1, idx))              # (B, max_w, d_hidden) : un vecteur par mot
+        # le MÊME vecteur de mot passe dans chaque couche de décision -> un tuple de sorties
+        return tuple(layer(word_h) for layer in self.decisions.values())   # chacune (B, max_w, nb_valeurs)
