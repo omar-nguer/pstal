@@ -1,0 +1,28 @@
+Modèle pré-entraîné : almanach/camembert-base
+  500 phrases encodées...
+  1000 phrases encodées...
+  1500 phrases encodées...
+  2000 phrases encodées...
+Noms : train (14024, 768) | dev (2764, 768) | 25 étiquettes
+Epoch 1 : train_loss = 1.1627 | dev_loss = 0.7481 | dev_acc = 0.7634
+Epoch 2 : train_loss = 0.5899 | dev_loss = 0.5958 | dev_acc = 0.8090
+Epoch 3 : train_loss = 0.4652 | dev_loss = 0.5643 | dev_acc = 0.8184
+Epoch 4 : train_loss = 0.3880 | dev_loss = 0.5158 | dev_acc = 0.8336
+Epoch 5 : train_loss = 0.3281 | dev_loss = 0.5176 | dev_acc = 0.8329
+Epoch 6 : train_loss = 0.2823 | dev_loss = 0.5091 | dev_acc = 0.8437
+Epoch 7 : train_loss = 0.2421 | dev_loss = 0.5079 | dev_acc = 0.8491
+Epoch 8 : train_loss = 0.2061 | dev_loss = 0.5107 | dev_acc = 0.8495
+Epoch 9 : train_loss = 0.1730 | dev_loss = 0.5218 | dev_acc = 0.8452
+Epoch 10 : train_loss = 0.1491 | dev_loss = 0.5091 | dev_acc = 0.8495
+Epoch 11 : train_loss = 0.1287 | dev_loss = 0.5200 | dev_acc = 0.8553
+Epoch 12 : train_loss = 0.1105 | dev_loss = 0.5340 | dev_acc = 0.8549
+Epoch 13 : train_loss = 0.0915 | dev_loss = 0.5555 | dev_acc = 0.8571
+Epoch 14 : train_loss = 0.0805 | dev_loss = 0.5649 | dev_acc = 0.8495
+Epoch 15 : train_loss = 0.0683 | dev_loss = 0.5848 | dev_acc = 0.8560
+Epoch 16 : train_loss = 0.0606 | dev_loss = 0.5950 | dev_acc = 0.8524
+Epoch 17 : train_loss = 0.0493 | dev_loss = 0.6060 | dev_acc = 0.8582
+Epoch 18 : train_loss = 0.0496 | dev_loss = 0.6189 | dev_acc = 0.8575
+Epoch 19 : train_loss = 0.0435 | dev_loss = 0.6384 | dev_acc = 0.8556
+Epoch 20 : train_loss = 0.0394 | dev_loss = 0.6404 | dev_acc = 0.8560
+Meilleur modèle : epoch 7 (dev_loss = 0.5079)
+Modèle sauvegardé dans resultats/ssense.pt

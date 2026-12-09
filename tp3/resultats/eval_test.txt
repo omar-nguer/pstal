@@ -1,0 +1,4 @@
+Predictions file: resultats/test.pred.conllu
+Results concern only some UPOS: NOUN PROPN NUM
+Accuracy on all frsemcor:noun: 84.08 ( 2314/ 2752)
+Accuracy on OOV frsemcor:noun: 71.76 (  343/  478)
